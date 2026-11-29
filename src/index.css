@@ -16,6 +16,9 @@
   @variant min-[768px] {
     padding-inline: 2.5rem;
   }
+  @variant min-[1280px] {
+    padding-inline: 0;
+  }
 }
 
 /* @utility shadow-brand {
