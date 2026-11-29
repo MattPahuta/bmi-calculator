@@ -15,7 +15,7 @@ function BmiCalculator() {
   }
 
   return (
-    <div className="">
+    <div className="p-6 bg-white rounded-2xl shadow-brand">
       <h2 id="formTitle" className="">
         Enter your details below
       </h2>

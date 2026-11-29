@@ -1,17 +1,24 @@
 import logo from "../assets/images/logo.svg";
 import BmiCalculator from "./BmiCalculator";
 
+/**
+ * Dev Notes:
+ * - temp mb class for layout clarity
+ */
+
 function Hero() {
   return (
-    <section className="">
-      <div className="max-w-6xl mx-auto">
-        {/* intro, blue gradient bg */}
-        <div className="">
-          <img src={logo} alt="" />
-          <h1 className="text-preset-2 lg:text-preset-1 text-blue-900">
+    <section className="relative isolate mb-100">
+      {/* BG gradient container */}
+      <div className="absolute -z-1 w-full h-162.5 rounded-b-[35px] bg-linear-to-r from-gradient-start/0 to-gradient-end xl:w-250 xl:h-185"></div>
+      <div className="wrapper">
+        {/* intro text */}
+        <div className="mb-8 pt-8 text-center">
+          <img src={logo} alt="" className="size-9 mb-8 mx-auto" />
+          <h1 className="mb-6 text-preset-2 lg:text-preset-1 text-blue-900">
             Body Mass Index Calculator
           </h1>
-          <p className="">
+          <p className="text-grey-500">
             Better understand your weight in relation to your height
             using our body mass index (BMI) calculator. While BMI is
             not the sole determinant of a healthy weight, it offers a
