@@ -13,15 +13,16 @@
   margin-inline: auto;
   padding-inline: 1.5rem;
 
-  @variant min-[42rem] {
+  @variant min-[768px] {
     padding-inline: 2.5rem;
   }
 }
 
-@utility shadow-brand {
+/* @utility shadow-brand {
   box-shadow: 16px 32px 56px 0 rgb(143 174 207 / 25%);
-}
+} */
 
+/* potential gradient utility */
 @utility bg-gradient-fade {
   background-image: linear-gradient(
     to right,
@@ -41,8 +42,11 @@
   --color-blue-500: hsl(227, 92%, 58%);
   --color-blue-300: hsl(209, 69%, 82%);
   --color-blue-100: hsl(218, 94%, 94%);
-  --color-gradient-start: #d6fcfe;
-  --color-gradient-end: #d6e6fe;
+  --color-gradient-start: hsl(183, 95%, 92%);
+  --color-gradient-end: hsl(216, 95%, 92%);
+
+  --shadow-brand: 16px 32px 56px 0 rgb(143 174 207 / 25%);
+  --radius-brand: 35px;
 
   --font-sans: "Inter", sans-serif;
 

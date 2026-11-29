@@ -10,12 +10,13 @@ function Hero() {
   return (
     <section className="relative isolate mb-100">
       {/* BG gradient container */}
-      <div className="absolute -z-1 w-full h-162.5 rounded-b-[35px] bg-linear-to-r from-gradient-start/0 to-gradient-end xl:w-250 xl:h-185"></div>
+
+      <div className="absolute inset-x-0 top-0 -z-1 w-full h-162.5 rounded-b-brand bg-linear-to-r from-gradient-start/0 to-gradient-end xl:w-[66vw] xl:h-185"></div>
       <div className="wrapper">
         {/* intro text */}
         <div className="mb-8 pt-8 text-center">
           <img src={logo} alt="" className="size-9 mb-8 mx-auto" />
-          <h1 className="mb-6 text-preset-2 lg:text-preset-1 text-blue-900">
+          <h1 className="mb-6 text-preset-2 xl:text-preset-1 text-blue-900">
             Body Mass Index Calculator
           </h1>
           <p className="text-grey-500">
