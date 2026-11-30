@@ -4,6 +4,8 @@ import BmiCalculator from "./BmiCalculator";
 /**
  * Dev Notes:
  * - temp mb class for layout clarity
+ * - xl:w-[clamp(0px, calc(50vw_+_200px), 100vw)]
+ * - xl:w-[clamp(0px, calc(50vw + 200px), 100vw)]
  */
 
 function Hero() {
@@ -11,7 +13,7 @@ function Hero() {
     <section className="relative isolate mb-100">
       {/* BG gradient container */}
 
-      <div className="absolute inset-x-0 top-0 -z-1 w-full h-162.5 rounded-b-brand bg-linear-to-r from-gradient-start/0 to-gradient-end xl:w-[66vw] xl:h-185"></div>
+      <div className="absolute left-0 top-0 -z-1 w-full h-162.5 rounded-b-brand bg-linear-to-r from-gradient-start/0 to-gradient-end xl:w-[calc(50vw+225px)] xl:h-185"></div>
       <div className="wrapper pt-8 xl:pt-22">
         {/* intro text */}
         <img
@@ -21,8 +23,8 @@ function Hero() {
         />
         {/* grid container for intro text box, form box */}
         <div className="grid gap-8 md:gap-10 xl:grid-cols-2 xl:gap-8">
-          <div className="pt-8 text-center xl:text-left flex flex-col items-center xl:items-start">
-            <h1 className="mb-6 max-w-[11ch] text-preset-2 xl:text-preset-1 text-blue-900">
+          <div className="pt-8 xl:py-18 text-center xl:text-left flex flex-col items-center xl:items-start">
+            <h1 className="mb-6 xl:mb-8 max-w-[11ch] text-preset-2 xl:text-preset-1 text-blue-900">
               Body Mass Index Calculator
             </h1>
             <p className="max-w-prose xl:max-w-116.5 text-grey-500">
