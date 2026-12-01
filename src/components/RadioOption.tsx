@@ -19,7 +19,9 @@ function RadioOption({
   onChange,
 }: RadioOptionProps) {
   return (
-    <div className="flex items-center gap-4 group">
+    <label
+      htmlFor={id}
+      className="flex items-center gap-4 text-preset-6 font-semibold cursor-pointer">
       <input
         type="radio"
         name={name}
@@ -27,14 +29,10 @@ function RadioOption({
         value={value}
         checked={checked}
         onChange={onChange}
-        className="relative size-7.5 appearance-none bg-clip-content p-1.5 cursor-pointer rounded-full border-2 border-grey-500 group-hover:not-checked:border-blue-500 bg-white checked:border-blue-100 checked:bg-blue-500 checked:shadow-[inset_0_0_0_6px_#e1ecfe] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-grey-500 transition-colors"
+        className="size-7.5 appearance-none bg-clip-content rounded-full border-2 border-grey-500 group-hover:not-checked:border-blue-500 bg-white checked:border-blue-100 checked:bg-blue-500 checked:inset-ring-6 inset-ring-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-grey-500 transition-colors cursor-pointer"
       />
-      <label
-        htmlFor={id}
-        className="text-preset-6 font-semibold hover:cursor-pointer">
-        {label}
-      </label>
-    </div>
+      {label}
+    </label>
   );
 }
 

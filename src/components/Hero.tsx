@@ -1,13 +1,6 @@
 import logo from "../assets/images/logo.svg";
 import BmiCalculator from "./BmiCalculator";
 
-/**
- * Dev Notes:
- * - temp mb class for layout clarity
- * - xl:w-[clamp(0px, calc(50vw_+_200px), 100vw)]
- * - xl:w-[clamp(0px, calc(50vw + 200px), 100vw)]
- */
-
 function Hero() {
   return (
     <section className="relative isolate mb-100">
