@@ -1,6 +1,6 @@
 import { useState } from "react";
 import RadioOption from "./RadioOption";
-import UnitInput from "./UnitInput";
+import ImperialHeightGroup from "./ImperialHeightGroup";
 import BmiResult from "./BmiResult";
 import type { Unit, BmiInfo } from "../types";
 
@@ -73,16 +73,7 @@ function BmiCalculator() {
         {/* imperial units */}
         {selectedUnit === "imperial" && (
           <div className="space-y-4">
-            <fieldset className="space-y-2">
-              <legend className="text-preset-7 text-grey-500">
-                Height
-              </legend>
-              <div className="grid gap-4 grid-cols-2">
-                <UnitInput id="feet" label="feet" unit="ft" step={1} min={1} />
-                <UnitInput id="inches" label="inches" unit="in" step={.5} min={.5} />
-              </div>
-            </fieldset>
-
+            <ImperialHeightGroup />
 
             <div className="">
               <label htmlFor="imperialLbs" className="">
