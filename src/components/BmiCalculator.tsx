@@ -1,10 +1,11 @@
 import { useState } from "react";
 import RadioOption from "./RadioOption";
+import ImperialHeightGroup from "./ImperialHeightGroup";
 import BmiResult from "./BmiResult";
 import type { Unit, BmiInfo } from "../types";
 
 function BmiCalculator() {
-  const [selectedUnit, setSelectedUnit] = useState<Unit>("metric");
+  const [selectedUnit, setSelectedUnit] = useState<Unit>("imperial");
 
   const sampleBmiInfo: BmiInfo = {
     bmi: 22.0,
@@ -14,10 +15,6 @@ function BmiCalculator() {
       max: 178,
     },
   };
-
-  function handleUnitChange(unit: Unit) {
-    setSelectedUnit(unit);
-  }
 
   return (
     <div className="max-w-172 mx-auto p-6 bg-white rounded-2xl shadow-brand">
@@ -36,7 +33,7 @@ function BmiCalculator() {
               value="metric"
               label="Metric"
               checked={selectedUnit === "metric"}
-              onChange={event => handleUnitChange(event.target.value as Unit)}
+              onSelect={setSelectedUnit}
             />
             <RadioOption
               id="imperial"
@@ -44,7 +41,7 @@ function BmiCalculator() {
               value="imperial"
               label="Imperial"
               checked={selectedUnit === "imperial"}
-              onChange={event => handleUnitChange(event.target.value as Unit)}
+              onSelect={setSelectedUnit}
             />
           </div>
         </fieldset>
@@ -75,34 +72,9 @@ function BmiCalculator() {
         )}
         {/* imperial units */}
         {selectedUnit === "imperial" && (
-          <div className="">
-            <fieldset className="">
-              <legend>Height</legend>
-              <div className="">
-                <label htmlFor="imperialFeet" className="sr-only">
-                  Feet
-                </label>
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  step="1"
-                  id="imperialFeet"
-                />
-                <span className="">ft</span>
-              </div>
-              <div className="">
-                <label htmlFor="imperialInches" className="sr-only">
-                  Inches
-                </label>
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  step="0.25"
-                  id="imperialInches"
-                />
-                <span className="">in</span>
-              </div>
-            </fieldset>
+          <div className="space-y-4">
+            <ImperialHeightGroup />
+
             <div className="">
               <label htmlFor="imperialLbs" className="">
                 Weight
