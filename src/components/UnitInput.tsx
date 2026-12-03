@@ -11,7 +11,7 @@ function UnitInput({
 }: UnitInputProps) {
   return (
     <label
-      htmlFor="feet"
+      htmlFor={id}
       className="p-6 flex items-center gap-1 outline -outline-offset-1 outline-grey-500 rounded-xl focus-within:outline-0 focus-within:ring-2 focus-within:ring-blue-500 hover:outline-blue-500 cursor-pointer ">
       <span className="sr-only">{label}</span>
       <input
