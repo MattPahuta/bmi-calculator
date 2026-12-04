@@ -1,6 +1,8 @@
 import { useState } from "react";
 import RadioOption from "./RadioOption";
 import ImperialHeightGroup from "./ImperialHeightGroup";
+import UnitInput from "./UnitInput";
+import UnitInput2 from "./UnitInput2";
 import BmiResult from "./BmiResult";
 import type { Unit, BmiInfo } from "../types";
 
@@ -21,7 +23,9 @@ function BmiCalculator() {
       <h2 id="formTitle" className="mb-6 text-preset-4">
         Enter your details below
       </h2>
-      <form aria-labelledby="formTitle" className="space-y-6">
+      <form
+        aria-labelledby="formTitle"
+        className="space-y-6 mb-6 md:mb-8">
         <fieldset>
           <legend className="sr-only">
             Select metric or imperial units
@@ -72,20 +76,16 @@ function BmiCalculator() {
         )}
         {/* imperial units */}
         {selectedUnit === "imperial" && (
-          <div className="space-y-4">
+          <div className="grid gap-4 grid-cols-2">
             <ImperialHeightGroup />
-
-            <div className="">
-              <label htmlFor="imperialLbs" className="">
-                Weight
-              </label>
-              <input
-                type="number"
-                inputMode="decimal"
-                step="0.1"
-                id="imperialLbs"
+            {/* imperial weight */}
+            <div className="col-span-2 md:col-span-1">
+              <UnitInput2
+                id="weight"
+                label="Weight"
+                unitSuffix="lbs"
+                isLabelVisible={true}
               />
-              <span className="">lbs</span>
             </div>
           </div>
         )}
