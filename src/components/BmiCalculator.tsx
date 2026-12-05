@@ -2,7 +2,6 @@ import { useState } from "react";
 import RadioOption from "./RadioOption";
 import ImperialHeightGroup from "./ImperialHeightGroup";
 import UnitInput from "./UnitInput";
-import UnitInput2 from "./UnitInput2";
 import BmiResult from "./BmiResult";
 import type { Unit, BmiInfo } from "../types";
 
@@ -51,27 +50,21 @@ function BmiCalculator() {
         </fieldset>
         {/* metric units */}
         {selectedUnit === "metric" && (
-          <div className="">
-            <div className="">
-              <label htmlFor="metricCm">Height</label>
-              <input
-                type="number"
-                inputMode="decimal"
-                step="0.25"
-                id="metricCm"
-              />
-              <span className="">cm</span>
-            </div>
-            <div className="">
-              <label htmlFor="metricKg">Weight</label>
-              <input
-                type="number"
-                inputMode="decimal"
-                step="any"
-                id="metricKg"
-              />
-              <span className="">kg</span>
-            </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <UnitInput
+              id="metricHeight"
+              label="Height"
+              labelDescriptor="(centimeters)"
+              unitSuffix="cm"
+              isLabelVisible={true}
+            />
+            <UnitInput
+              id="metricWeight"
+              label="Weight"
+              labelDescriptor="(kilograms)"
+              unitSuffix="kg"
+              isLabelVisible={true}
+            />
           </div>
         )}
         {/* imperial units */}
@@ -80,9 +73,10 @@ function BmiCalculator() {
             <ImperialHeightGroup />
             {/* imperial weight */}
             <div className="col-span-2 md:col-span-1">
-              <UnitInput2
-                id="weight"
+              <UnitInput
+                id="imperialWeight"
                 label="Weight"
+                labelDescriptor="(pounds)"
                 unitSuffix="lbs"
                 isLabelVisible={true}
               />
