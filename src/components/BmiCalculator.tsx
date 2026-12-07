@@ -1,6 +1,6 @@
 import { useState } from "react";
 import RadioOption from "./RadioOption";
-import ImperialHeightGroup from "./ImperialHeightGroup";
+// import ImperialHeightGroup from "./ImperialHeightGroup";
 import UnitInput from "./UnitInput";
 import BmiResult from "./BmiResult";
 import type { Unit, BmiInfo } from "../types";
@@ -50,27 +50,43 @@ function BmiCalculator() {
         </fieldset>
         {/* metric units */}
         {selectedUnit === "metric" && (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 auto-cols-fr md:grid-cols-2">
             <UnitInput
               id="metricHeight"
               label="Height"
               labelDescriptor="(centimeters)"
               unitSuffix="cm"
-              isLabelVisible={true}
             />
             <UnitInput
               id="metricWeight"
               label="Weight"
               labelDescriptor="(kilograms)"
               unitSuffix="kg"
-              isLabelVisible={true}
             />
           </div>
         )}
         {/* imperial units */}
         {selectedUnit === "imperial" && (
           <div className="grid gap-4 grid-cols-2">
-            <ImperialHeightGroup />
+            <fieldset className="space-y-2 col-span-2">
+              <legend className="text-preset-7 text-grey-500">
+                Height
+              </legend>
+              <div className="grid gap-4 grid-cols-2">
+                <UnitInput
+                  id="feet"
+                  label="feet"
+                  unitSuffix="ft"
+                  isLabelVisible={false}
+                />
+                <UnitInput
+                  id="inches"
+                  label="inches"
+                  unitSuffix="in"
+                  isLabelVisible={false}
+                />
+              </div>
+            </fieldset>
             {/* imperial weight */}
             <div className="col-span-2 md:col-span-1">
               <UnitInput
@@ -78,7 +94,6 @@ function BmiCalculator() {
                 label="Weight"
                 labelDescriptor="(pounds)"
                 unitSuffix="lbs"
-                isLabelVisible={true}
               />
             </div>
           </div>

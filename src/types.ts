@@ -1,5 +1,7 @@
 export type Unit = "metric" | "imperial";
 
+export type UnitSuffix = "cm" | "kg" | "ft" | "in" | "lbs";
+
 export interface InfoItem {
   icon: string;
   title: string;

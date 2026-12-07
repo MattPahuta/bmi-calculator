@@ -1,9 +1,11 @@
+import type { UnitSuffix } from "../types";
+
 interface UnitInputProps {
   id: string;
   label: string;
   labelDescriptor?: string;
-  unitSuffix: "cm" | "kg" | "ft" | "in" | "lbs";
-  isLabelVisible: boolean;
+  unitSuffix: UnitSuffix;
+  isLabelVisible?: boolean;
 }
 
 function UnitInput({
@@ -11,13 +13,13 @@ function UnitInput({
   label,
   labelDescriptor,
   unitSuffix,
-  isLabelVisible,
+  isLabelVisible = true,
 }: UnitInputProps) {
   return (
-    <label htmlFor={id} className="group flex flex-col gap-2">
+    <label htmlFor={id} className="flex flex-col gap-2">
       {/* this span text is either visible (cm,kg,lbs) or hidden (ft, in) */}
       <span
-        className={`text-preset-7 text-grey-500 ${!isLabelVisible && "sr-only"}`}>
+        className={`text-preset-7 text-grey-500 ${!isLabelVisible ? "sr-only" : ""}`}>
         {label}
       </span>{" "}
       <span className="sr-only">{labelDescriptor}</span>
@@ -31,7 +33,7 @@ function UnitInput({
         />
         <span
           aria-hidden="true"
-          className="text-preset-4 text-blue-500 group-hover:cursor-pointer">
+          className="text-preset-4 text-blue-500">
           {unitSuffix}
         </span>
       </div>
