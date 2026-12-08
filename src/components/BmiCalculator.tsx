@@ -17,6 +17,7 @@ function BmiCalculator() {
     },
   };
 
+
   return (
     <div className="max-w-172 mx-auto p-6 bg-white rounded-2xl shadow-brand">
       <h2 id="formTitle" className="mb-6 text-preset-4">
