@@ -1,6 +1,5 @@
 import { useState } from "react";
 import RadioOption from "./RadioOption";
-// import ImperialHeightGroup from "./ImperialHeightGroup";
 import UnitInput from "./UnitInput";
 import BmiResult from "./BmiResult";
 import type { Unit, BmiInfo } from "../types";
@@ -16,7 +15,6 @@ function BmiCalculator() {
       max: 178,
     },
   };
-
 
   return (
     <div className="max-w-172 mx-auto p-6 bg-white rounded-2xl shadow-brand">
@@ -51,7 +49,7 @@ function BmiCalculator() {
         </fieldset>
         {/* metric units */}
         {selectedUnit === "metric" && (
-          <div className="grid gap-4 auto-cols-fr md:grid-cols-2">
+          <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
             <UnitInput
               id="metricHeight"
               label="Height"

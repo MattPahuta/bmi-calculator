@@ -19,7 +19,7 @@ const bmiStatement: Record<Classification, string> = {
 
 function BmiResult({ result }: BmiResultProps) {
   return (
-    <div className="p-8 bg-blue-500 text-white rounded-l-2xl rounded-r-2xl md:rounded-r-full">
+    <div className="p-8 min-h-37.5 bg-blue-500 text-white rounded-2xl md:rounded-r-[4.688rem]">
       {!result ? (
         <>
           <h3 className="mb-6 md:mb-4 text-preset-4">Welcome!</h3>
@@ -29,7 +29,7 @@ function BmiResult({ result }: BmiResultProps) {
           </p>
         </>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 items-center md:grid-cols-2">
           <div>
             <h3 className="text-preset-6 font-semibold">
               Your BMI is...
