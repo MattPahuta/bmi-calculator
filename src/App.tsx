@@ -6,7 +6,7 @@ import Limitations from "./components/Limitations";
 function App() {
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen space-y-12">
       {/* hero & form */}
       <Hero />
       {/* what your BMI result means section */}

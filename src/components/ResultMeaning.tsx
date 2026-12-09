@@ -5,13 +5,15 @@ import Tips from "./Tips";
 function ResultMeaning() {
   return (
     <section className="">
-      <div className="max-w-6xl mx-auto">
-        <div className="">
+      <div className="max-w-6xl mx-auto space-y-12">
+        <div className="relative grid gap-12 md:py-9 md:grid-cols-2 right-10">
           {/* decorative only image */}
-          <img src={manEatingImg} alt="" />
-          <div className="">
-            <h2 className="">What your BMI result means</h2>
-            <p className="">
+          <img src={manEatingImg} alt="" className="w-full h-auto" />
+          <div className="px-6 md:px-0">
+            <h2 className="mb-8 text-preset-3">
+              What your BMI result means
+            </h2>
+            <p className="text-preset-6 text-grey-500">
               A BMI range of 18.5 to 24.9 is considered a 'healthy
               weight.' Maintaining a healthy weight may lower your
               chances of experiencing health issues later on, such as
