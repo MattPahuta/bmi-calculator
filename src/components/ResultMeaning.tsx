@@ -5,10 +5,13 @@ import Tips from "./Tips";
 function ResultMeaning() {
   return (
     <section className="">
-      <div className="max-w-6xl mx-auto space-y-12">
-        <div className="relative grid gap-12 md:py-9 md:grid-cols-2 right-10">
-          {/* decorative only image */}
-          <img src={manEatingImg} alt="" className="w-full h-auto" />
+      <div className="md:wrapper space-y-12">
+        <div className="grid gap-12 md:grid-cols-2 items-center">
+          {/* img container */}
+          <div className="relative">
+            {/* decorative only image */}
+            <img src={manEatingImg} alt="" className="" />
+          </div>
           <div className="px-6 md:px-0">
             <h2 className="mb-8 text-preset-3">
               What your BMI result means
@@ -25,8 +28,8 @@ function ResultMeaning() {
             </p>
           </div>
         </div>
-        <Tips />
       </div>
+      <Tips />
     </section>
   );
 }

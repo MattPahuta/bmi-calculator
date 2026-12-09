@@ -2,7 +2,7 @@ import type { InfoItem } from "../types";
 
 function TipCard({ icon, title, description }: InfoItem) {
   return (
-    <li className="flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-10">
+    <li className="flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-10 xl:flex-col xl:items-start">
       <img src={icon} alt="" className="" />
       <div className="max-w-prose">
         <h3 className="mb-6 text-preset-4">{title}</h3>
