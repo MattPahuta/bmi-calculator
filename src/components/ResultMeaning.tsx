@@ -4,8 +4,8 @@ import Tips from "./Tips";
 
 function ResultMeaning() {
   return (
-    <section className="space-y-12 md:space-y-16">
-      <div className="wrapper space-y-12">
+    <section className="space-y-12 md:space-y-20">
+      <div className="wrapper">
         <div className="grid gap-12 items-center justify-items-center md:gap-10 md:grid-cols-[1fr_1fr] xl:gap-32">
           <div className="-mx-6 md:mx-0 md:min-w-108.75 md:-ml-30 xl:w-141 lg:ml-0">
             <img

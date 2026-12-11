@@ -76,8 +76,8 @@
 
   /* preset 6 and 7, reg and bold */
   --text-preset-6: 1rem;
-  --text-preset-6--line-height: 1.5;
+  --text-preset-6--line-height: 1.6;
 
   --text-preset-7: 0.875rem;
-  --text-preset-7--line-height: 1.5;
+  --text-preset-7--line-height: 1.6;
 }
