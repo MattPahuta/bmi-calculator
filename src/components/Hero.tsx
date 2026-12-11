@@ -5,7 +5,6 @@ function Hero() {
   return (
     <section className="relative isolate">
       {/* BG gradient container */}
-
       <div className="absolute left-0 top-0 -z-1 w-full h-162.5 rounded-b-brand bg-linear-to-r from-gradient-start/0 to-gradient-end xl:w-[calc(50vw+225px)] xl:h-185"></div>
       <div className="wrapper pt-8 xl:pt-22">
         {/* intro text */}

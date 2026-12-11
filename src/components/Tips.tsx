@@ -3,9 +3,9 @@ import TipCard from "./TipCard";
 
 function Tips() {
   return (
-    <div className="relative">
+    <div className="relative isolate">
       {/* gradient wrapper */}
-      <div className="absolute h-full w-full xl:w-[98vw] bg-linear-to-r from-gradient-start/0 to-blue-100/50 xl:rounded-brand"></div>
+      <div className="absolute top-0 bottom-0 left-0 right-0 xl:right-10 -z-1 h-full bg-linear-to-r from-gradient-start/0 to-blue-100/50 xl:rounded-brand"></div>
 
       {/* content wrapper */}
       <div className="wrapper py-12 xl:py-24">
