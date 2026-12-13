@@ -1,11 +1,13 @@
-import type { InfoItem } from '../types';
+import type { InfoItem } from "../types";
 
-function LimitationCard({ icon, title, description }:InfoItem ) {
+function LimitationCard({ icon, title, description }: InfoItem) {
   return (
-    <li className="">
-      <img src={icon} alt="" className="" />
-      <h3 className="">{title}</h3>
-      <p className="">{description}</p>
+    <li className="space-y-4 p-6 md:p-8 bg-white rounded-2xl shadow-brand">
+      <div className="flex gap-4 items-center">
+        <img src={icon} alt="" className="size-8" />
+        <h3 className="text-preset-5 text-blue-900">{title}</h3>
+      </div>
+      <p className="text-preset-6 text-grey-500">{description}</p>
     </li>
   );
 }

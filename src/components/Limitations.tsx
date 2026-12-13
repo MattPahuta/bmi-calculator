@@ -5,23 +5,29 @@ import LimitationCard from "./LimitationCard";
 function Limitations() {
   return (
     <section className="">
-      <div className="max-w-6xl mx-auto">
-        <div className="">
-          <h2 className="">Limitations of BMI</h2>
-          <p className="">
-            Although BMI is often a practical indicator of healthy
-            weight, it is not suited for every person. Specific groups
-            should carefully consider their BMI outcomes, and in
-            certain cases, the measurement may not be beneficial to
-            use.
-          </p>
+      <div className="wrapper">
+        {/* grid container */}
+        <div className="grid gap-14">
+          <div className="space-y-8 text-center xl:text-left">
+            <h2 className="text-preset-3 text-blue-900">Limitations of BMI</h2>
+            <p className="text-preset-6 text-gray-500">
+              Although BMI is often a practical indicator of healthy
+              weight, it is not suited for every person. Specific
+              groups should carefully consider their BMI outcomes, and
+              in certain cases, the measurement may not be beneficial
+              to use.
+            </p>
+          </div>
+          {/* limitations list sub grid */}
+          <ul className="grid gap-4">
+            {limitations.map((limitation) => (
+              <LimitationCard
+                key={limitation.title}
+                {...limitation}
+              />
+            ))}
+          </ul>
         </div>
-        {/* limitations list grid */}
-        <ul className="">
-          {limitations.map((limitation) => (
-            <LimitationCard key={limitation.title} {...limitation} />
-          ))}
-        </ul>
       </div>
     </section>
   );
