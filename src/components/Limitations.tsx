@@ -4,7 +4,7 @@ import LimitationCard from "./LimitationCard";
 
 function Limitations() {
   return (
-    <section className="">
+    <section className="pb-10">
       <div className="wrapper">
         {/* grid container */}
         <div className="grid gap-14">
@@ -19,7 +19,7 @@ function Limitations() {
             </p>
           </div>
           {/* limitations list sub grid */}
-          <ul className="grid gap-4">
+          <ul className="flex gap-4 flex-wrap justify-center">
             {limitations.map((limitation) => (
               <LimitationCard
                 key={limitation.title}
