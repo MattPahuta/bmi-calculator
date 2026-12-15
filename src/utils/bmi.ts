@@ -27,10 +27,13 @@ export function kgToPounds(kg: number) {
 }
 
 // Calculate BMI
-export function calculateBMI(weightKg: number, heightCm: number) {
+export function calculateBMI(
+  weightKg: number,
+  heightCm: number,
+): number {
   const heightM = heightCm / 100;
   const bmi = weightKg / (heightM * heightM);
-  return bmi;
+  return Math.round(bmi * 10) / 10;
 }
 
 // Classify BMI
