@@ -21,3 +21,14 @@ export interface BmiInfo {
   range: Range;
 }
 
+export interface MetricUnitValues {
+  height: string;
+  weight: string;
+}
+
+export interface ImperialUnitValues {
+  heightFeet: string;
+  heightInches: string;
+  weightPounds: string;
+}
+

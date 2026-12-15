@@ -2,10 +2,19 @@ import { useState } from "react";
 import RadioOption from "./RadioOption";
 import UnitInput from "./UnitInput";
 import BmiResult from "./BmiResult";
-import type { Unit, BmiInfo } from "../types";
+import type { Unit, BmiInfo, MetricUnitValues, ImperialUnitValues } from "../types";
 
 function BmiCalculator() {
   const [selectedUnit, setSelectedUnit] = useState<Unit>("imperial");
+  const [metricValues, setMetricValues] = useState<MetricUnitValues>({
+    height: "",
+    weight: "",
+  });
+  const [imperialValues, setImperialValues] = useState<ImperialUnitValues>({
+    heightFeet: "",
+    heightInches: "",
+    weightPounds: "",
+  });
 
   const sampleBmiInfo: BmiInfo = {
     bmi: 22.0,
@@ -55,12 +64,16 @@ function BmiCalculator() {
               label="Height"
               labelDescriptor="(centimeters)"
               unitSuffix="cm"
+              value={metricValues.height}
+              onChange={(value) => setMetricValues({...metricValues, height: value})}
             />
             <UnitInput
               id="metricWeight"
               label="Weight"
               labelDescriptor="(kilograms)"
               unitSuffix="kg"
+              value={metricValues.weight}
+              onChange={(value) => setMetricValues({...metricValues, weight: value})}
             />
           </div>
         )}
@@ -77,12 +90,16 @@ function BmiCalculator() {
                   label="feet"
                   unitSuffix="ft"
                   isLabelVisible={false}
+                  value={imperialValues.heightFeet}
+                  onChange={(value) => setImperialValues({...imperialValues, heightFeet: value})}
                 />
                 <UnitInput
                   id="inches"
                   label="inches"
                   unitSuffix="in"
                   isLabelVisible={false}
+                  value={imperialValues.heightInches}
+                  onChange={(value) => setImperialValues({...imperialValues, heightInches: value})}
                 />
               </div>
             </fieldset>
@@ -93,6 +110,8 @@ function BmiCalculator() {
                 label="Weight"
                 labelDescriptor="(pounds)"
                 unitSuffix="lbs"
+                value={imperialValues.weightPounds}
+                onChange={(value) => setImperialValues({...imperialValues, weightPounds: value})}
               />
             </div>
           </div>
