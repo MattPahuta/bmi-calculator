@@ -20,7 +20,6 @@ export default function getResult(
   metricValues: MetricUnitValues,
   imperialValues: ImperialUnitValues,
 ): BmiInfo | null {
-
   let heightCm: number;
   let weightKg: number;
 
@@ -31,7 +30,6 @@ export default function getResult(
     if (cm === null || kg === null) return null;
     heightCm = cm;
     weightKg = kg;
-
   } else {
     const feet = parseTypedNumber(imperialValues.heightFeet);
     const inches = parseTypedNumber(imperialValues.heightInches);
@@ -43,6 +41,8 @@ export default function getResult(
     heightCm = feetInchesToCm(feet, inches);
     weightKg = poundsToKg(pounds);
   }
+
+  if (heightCm <= 0 || weightKg <= 0) return null;
 
   const bmi = calculateBMI(weightKg, heightCm);
   const classification = classifyBMI(bmi);

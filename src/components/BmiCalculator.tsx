@@ -22,22 +22,11 @@ function BmiCalculator() {
       weightPounds: "",
     });
 
-  // const sampleBmiInfo: BmiInfo = {
-  //   bmi: 22.0,
-  //   classification: "healthy",
-  //   range: {
-  //     min: 132,
-  //     max: 178,
-  //   },
-  // };
-
   const result = getResult(
     selectedUnit,
     metricValues,
     imperialValues,
   );
-
-  console.log(result);
 
   return (
     <div className="max-w-172 mx-auto p-6 md:p-8 bg-white rounded-2xl shadow-brand">
@@ -151,7 +140,7 @@ function BmiCalculator() {
         )}
       </form>
       {/* Result */}
-      <BmiResult selectedUnit={selectedUnit} result={null} />
+      <BmiResult selectedUnit={selectedUnit} result={result} />
     </div>
   );
 }

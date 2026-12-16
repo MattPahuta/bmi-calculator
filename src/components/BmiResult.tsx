@@ -1,11 +1,5 @@
 import type { BmiInfo, Classification, Unit } from "../types";
 
-/**
- * ToDo:
- * - Fix hardcoding of 'lbs' in result
- * - range.min/max need to be rounded
- */
-
 interface BmiResultProps {
   selectedUnit: Unit;
   result: BmiInfo | null;
@@ -19,8 +13,13 @@ const bmiStatement: Record<Classification, string> = {
 };
 
 function BmiResult({ selectedUnit, result }: BmiResultProps) {
+  const displayedUnit = selectedUnit === "imperial" ? "lbs" : "kg";
+
   return (
-    <div className="p-8 min-h-37.5 bg-blue-500 text-white rounded-2xl md:rounded-r-[4.688rem]">
+    <div
+      aria-live="polite"
+      aria-atomic="true"
+      className="p-8 min-h-37.5 bg-blue-500 text-white rounded-2xl md:rounded-r-[4.688rem]">
       {!result ? (
         <>
           <h3 className="mb-6 md:mb-4 text-preset-4">Welcome!</h3>
@@ -30,7 +29,7 @@ function BmiResult({ selectedUnit, result }: BmiResultProps) {
           </p>
         </>
       ) : (
-        <div className="grid gap-6 items-center md:grid-cols-2">
+        <div className="grid gap-6 items-center md:grid-cols-2 md:gap-0">
           <div>
             <h3 className="text-preset-6 font-semibold">
               Your BMI is...
@@ -43,8 +42,16 @@ function BmiResult({ selectedUnit, result }: BmiResultProps) {
             <p>
               Your BMI suggests {bmiStatement[result.classification]}.
               Your ideal weight is between{" "}
-              <strong>{result.range.min}lbs</strong> and{" "}
-              <strong>{result.range.max}lbs</strong>.
+              <strong>
+                {result.range.min.toFixed(1)}
+                {displayedUnit}
+              </strong>{" "}
+              and{" "}
+              <strong>
+                {result.range.max.toFixed(1)}
+                {displayedUnit}
+              </strong>
+              .
             </p>
           </div>
         </div>
