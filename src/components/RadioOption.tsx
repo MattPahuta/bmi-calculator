@@ -28,7 +28,7 @@ function RadioOption({
         value={value}
         checked={checked}
         onChange={() => onSelect(value)}
-        className="size-7.5 appearance-none rounded-full border-2 border-grey-500 group-hover:not-checked:border-blue-500 bg-white checked:border-blue-100 checked:bg-blue-500 checked:inset-ring-6 inset-ring-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-grey-500 transition-colors cursor-pointer"
+        className="size-7.5 appearance-none rounded-full outline-2 outline-grey-500 group-hover:not-checked:outline-blue-500 bg-white checked:outline-blue-100 checked:bg-blue-500 checked:inset-ring-6 inset-ring-blue-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-grey-500 transition-colors cursor-pointer"
       />
       {label}
     </label>
