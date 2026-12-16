@@ -6,8 +6,8 @@ interface UnitInputProps {
   labelDescriptor?: string;
   unitSuffix: UnitSuffix;
   isLabelVisible?: boolean;
-  value?: string;
-  onChange?: (value: string) => void;
+  value: string;
+  onChange: (value: string) => void;
 }
 
 function UnitInput({
@@ -16,7 +16,7 @@ function UnitInput({
   labelDescriptor,
   unitSuffix,
   isLabelVisible = true,
-  value = "",
+  value,
   onChange
 }: UnitInputProps) {
   return (
@@ -34,7 +34,7 @@ function UnitInput({
           id={id}
           placeholder="0"
           value={value}
-          onChange={(e) => onChange?.(e.target.value)}
+          onChange={(e) => onChange(e.target.value)}
           className="min-w-0 min-h-7.5 border-0 text-preset-4 placeholder:text-grey-500 outline-0"
         />
         <span

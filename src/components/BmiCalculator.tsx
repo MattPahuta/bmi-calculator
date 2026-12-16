@@ -2,7 +2,12 @@ import { useState } from "react";
 import RadioOption from "./RadioOption";
 import UnitInput from "./UnitInput";
 import BmiResult from "./BmiResult";
-import type { Unit, BmiInfo, MetricUnitValues, ImperialUnitValues } from "../types";
+import type {
+  Unit,
+  MetricUnitValues,
+  ImperialUnitValues,
+} from "../types";
+import getResult from "../utils/getResult";
 
 function BmiCalculator() {
   const [selectedUnit, setSelectedUnit] = useState<Unit>("imperial");
@@ -10,23 +15,32 @@ function BmiCalculator() {
     height: "",
     weight: "",
   });
-  const [imperialValues, setImperialValues] = useState<ImperialUnitValues>({
-    heightFeet: "",
-    heightInches: "",
-    weightPounds: "",
-  });
+  const [imperialValues, setImperialValues] =
+    useState<ImperialUnitValues>({
+      heightFeet: "",
+      heightInches: "",
+      weightPounds: "",
+    });
 
-  const sampleBmiInfo: BmiInfo = {
-    bmi: 22.0,
-    classification: "healthy",
-    range: {
-      min: 132,
-      max: 178,
-    },
-  };
+  // const sampleBmiInfo: BmiInfo = {
+  //   bmi: 22.0,
+  //   classification: "healthy",
+  //   range: {
+  //     min: 132,
+  //     max: 178,
+  //   },
+  // };
+
+  const result = getResult(
+    selectedUnit,
+    metricValues,
+    imperialValues,
+  );
+
+  console.log(result);
 
   return (
-    <div className="max-w-172 mx-auto p-6 bg-white rounded-2xl shadow-brand">
+    <div className="max-w-172 mx-auto p-6 md:p-8 bg-white rounded-2xl shadow-brand">
       <h2 id="formTitle" className="mb-6 text-preset-4">
         Enter your details below
       </h2>
@@ -65,7 +79,9 @@ function BmiCalculator() {
               labelDescriptor="(centimeters)"
               unitSuffix="cm"
               value={metricValues.height}
-              onChange={(value) => setMetricValues({...metricValues, height: value})}
+              onChange={(value) =>
+                setMetricValues({ ...metricValues, height: value })
+              }
             />
             <UnitInput
               id="metricWeight"
@@ -73,7 +89,9 @@ function BmiCalculator() {
               labelDescriptor="(kilograms)"
               unitSuffix="kg"
               value={metricValues.weight}
-              onChange={(value) => setMetricValues({...metricValues, weight: value})}
+              onChange={(value) =>
+                setMetricValues({ ...metricValues, weight: value })
+              }
             />
           </div>
         )}
@@ -91,7 +109,12 @@ function BmiCalculator() {
                   unitSuffix="ft"
                   isLabelVisible={false}
                   value={imperialValues.heightFeet}
-                  onChange={(value) => setImperialValues({...imperialValues, heightFeet: value})}
+                  onChange={(value) =>
+                    setImperialValues({
+                      ...imperialValues,
+                      heightFeet: value,
+                    })
+                  }
                 />
                 <UnitInput
                   id="inches"
@@ -99,7 +122,12 @@ function BmiCalculator() {
                   unitSuffix="in"
                   isLabelVisible={false}
                   value={imperialValues.heightInches}
-                  onChange={(value) => setImperialValues({...imperialValues, heightInches: value})}
+                  onChange={(value) =>
+                    setImperialValues({
+                      ...imperialValues,
+                      heightInches: value,
+                    })
+                  }
                 />
               </div>
             </fieldset>
@@ -111,14 +139,19 @@ function BmiCalculator() {
                 labelDescriptor="(pounds)"
                 unitSuffix="lbs"
                 value={imperialValues.weightPounds}
-                onChange={(value) => setImperialValues({...imperialValues, weightPounds: value})}
+                onChange={(value) =>
+                  setImperialValues({
+                    ...imperialValues,
+                    weightPounds: value,
+                  })
+                }
               />
             </div>
           </div>
         )}
       </form>
       {/* Result */}
-      <BmiResult result={sampleBmiInfo} />
+      <BmiResult selectedUnit={selectedUnit} result={null} />
     </div>
   );
 }

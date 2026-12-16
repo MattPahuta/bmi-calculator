@@ -1,4 +1,4 @@
-import type { BmiInfo, Classification } from "../types";
+import type { BmiInfo, Classification, Unit } from "../types";
 
 /**
  * ToDo:
@@ -7,6 +7,7 @@ import type { BmiInfo, Classification } from "../types";
  */
 
 interface BmiResultProps {
+  selectedUnit: Unit;
   result: BmiInfo | null;
 }
 
@@ -17,13 +18,13 @@ const bmiStatement: Record<Classification, string> = {
   obese: "you're obese",
 };
 
-function BmiResult({ result }: BmiResultProps) {
+function BmiResult({ selectedUnit, result }: BmiResultProps) {
   return (
     <div className="p-8 min-h-37.5 bg-blue-500 text-white rounded-2xl md:rounded-r-[4.688rem]">
       {!result ? (
         <>
           <h3 className="mb-6 md:mb-4 text-preset-4">Welcome!</h3>
-          <p className="">
+          <p className="text-preset-7">
             Enter your height and weight and you'll see your BMI
             result here
           </p>
