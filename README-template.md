@@ -1,6 +1,8 @@
 # Frontend Mentor - Body Mass Index Calculator solution
 
-This is a solution to the [Body Mass Index Calculator challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/body-mass-index-calculator-brrBkfSz1T). Frontend Mentor challenges help you improve your coding skills by building realistic projects. 
+This is a solution to the [Body Mass Index Calculator challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/body-mass-index-calculator-brrBkfSz1T). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
+
+![project screenshot](<>)
 
 ## Table of contents
 
@@ -67,7 +69,6 @@ Describe how you used AI tools (if any) during this project. This helps demonstr
 - Bluesky - [@mattpahuta](https://bsky.app/profile/mattpahuta.bsky.social)
 - LinkedIn - [Matt Pahuta](https://www.linkedin.com/in/mattpahuta)
 
-
 ### Dev Notes (temp)
 
 Calculating BMI
@@ -80,6 +81,3 @@ Calculation sequence
 
 - values entered in input fields
   - state is set on input change
-  
-
-
